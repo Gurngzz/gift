@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO & Card metadata -->
+  <title>Happy Birthday</title>
+  <meta name="description"
+    content="A special, highly interactive magical birthday greeting card designed for NIKI, filled with virtual poppable helium balloons, an interactive 3D gift box unwrap, and blowable cake candles. Designed with love from DIPEN.">
+  <meta name="author" content="DIPEN">
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-pastel">
+
+  <!-- Blushing Background Canvas Particle Engine (Hearts & Soap Bubbles) -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Interactive Floating Balloons Overlay (Page 1 Active) -->
+  <div class="balloon-playground" id="balloon-playground"></div>
+
+  <!-- Main Viewport Wrap -->
+  <main class="viewport-area" id="viewport-area">
+
+    <!-- THE 3D INTERACTIVE ENVELOPE -->
+    <div class="envelope-container" id="envelope-container">
+      <div class="envelope">
+
+        <!-- Inside lining -->
+        <div class="envelope-back"></div>
+
+        <!-- Triangular Folding Top Flap -->
+        <div class="envelope-flap"></div>
+
+        <!-- Wax Seal Lock -->
+        <div class="wax-seal" id="wax-seal" title="Click to break the seal and open Niki's card!">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+
+        <!-- Pocket elements -->
+        <div class="envelope-front-pocket"></div>
+        <div class="envelope-bottom"></div>
+
+        <!-- THE SLIDE-OUT 3-PAGE CARD -->
+        <article class="card" id="card-element">
+
+          <!-- ================= PAGE 1: THE BIRTHDAY WISH ================= -->
+          <div class="card-page active" data-page="1">
+            <h2 class="card-subtitle">Birthday Wish</h2>
+            <h3 class="card-title">Happy Birthday, NIKI🥦🥦! 🌸</h3>
+
+            <div class="card-message-box">
+              <p class="card-message">Wishing you a day as sweet, beautiful, and absolutely wonderful as you are!<br>
+                Janma din ko subha kamana 🥦🥦 💖</p>
+            </div>
+
+            <p class="balloon-hint">🎈 pop the balloons for a surprise!</p>
+
+            <div class="navigation-bar">
+              <div></div> <!-- Spacer -->
+              <button class="nav-btn" id="btn-next-to-2">
+                Open Present 🎁
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42 5.43 5.43H5v2z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ================= PAGE 2: THE VIRTUAL GIFT BOX ================= -->
+          <div class="card-page" data-page="2">
+            <h2 class="card-subtitle">Sano Surprise</h2>
+            <h3 class="card-title">Gift Box ✨</h3>
+
+            <div class="gift-scene">
+              <!-- 3D Gift Box -->
+              <div class="gift-box-wrapper" id="gift-box-wrapper" title="Click gara gift unwrap garnako lagi !">
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+                <div class="gift-present-inside"></div>
+              </div>
+              <p class="gift-hint">🎁 Click gara gift unwrap garnako lagi !</p>
+            </div>
+
+            <div class="navigation-bar">
+              <button class="nav-btn secondary" id="btn-back-to-1">
+                <svg viewBox="0 0 24 24" style="transform: rotate(180deg);">
+                  <path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42 5.43 5.43H5v2z" />
+                </svg>
+                Back
+              </button>
+              <button class="nav-btn" id="btn-next-to-3">
+                Blow Cake 🎂
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42 5.43 5.43H5v2z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ================= PAGE 3: THE BIRTHDAY CAKE ================= -->
+          <div class="card-page" data-page="3">
+            <h2 class="card-subtitle" id="cake-scene-subtitle">Make A Wish</h2>
+            <h3 class="card-title" id="cake-scene-title">Blow Out the Candles! 🎂</h3>
+
+            <!-- CSS Animated Birthday Cake -->
+            <div class="cake-wrapper">
+              <div class="cake" id="birthday-cake">
+                <div class="candle candle-left" data-id="1">
+                  <div class="flame"></div>
+                </div>
+                <div class="candle" data-id="2">
+                  <div class="flame"></div>
+                </div>
+                <div class="candle candle-right" data-id="3">
+                  <div class="flame"></div>
+                </div>
+
+                <div class="cake-layer cake-layer-top">
+                  <div class="cake-drip"></div>
+                </div>
+                <div class="cake-layer cake-layer-bottom"></div>
+              </div>
+              <button class="blow-instruction" id="mic-blow-btn">Blow Out Candles (Click or Mic)</button>
+            </div>
+
+            <!-- Custom message placeholder: Unveiled only when candles are blown out -->
+            <div class="card-message-box" id="cake-message-box">
+              <p class="card-message" style="font-size:16px; font-weight:700; color:var(--text-muted); opacity:0.8;">
+                🕯️ Blow out the candles above to reveal your message!
+              </p>
+            </div>
+
+            <div class="navigation-bar">
+              <button class="nav-btn secondary" id="btn-back-to-2">
+                <svg viewBox="0 0 24 24" style="transform: rotate(180deg);">
+                  <path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42 5.43 5.43H5v2z" />
+                </svg>
+                Back
+              </button>
+              <div></div> <!-- Spacer -->
+            </div>
+          </div>
+
+        </article>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Synthesizer, Canvas particles, and Multi-Scene Router Scripts -->
+  <script src="sound.js"></script>
+  <script src="particles.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
